@@ -1,4 +1,4 @@
-var CACHE='masarify-v5';
+var CACHE='masarify-v6';
 var ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 
 self.addEventListener('install',function(e){
@@ -12,6 +12,7 @@ self.addEventListener('activate',function(e){
 self.addEventListener('fetch',function(e){
   var req=e.request;
   if(req.method!=='GET')return;
+  if(new URL(req.url).pathname.indexOf('/photoshop-shortcuts/')===0)return;
   if(req.mode==='navigate'){
     e.respondWith(caches.match('./index.html').then(function(r){return r||fetch(req).catch(function(){return caches.match('./index.html');});}));
     return;
