@@ -1,4 +1,4 @@
-var CACHE='masarify-v6';
+var CACHE='masarify-v7';
 var ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 
 self.addEventListener('install',function(e){
@@ -9,10 +9,14 @@ self.addEventListener('activate',function(e){
     return Promise.all(keys.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);}));
   }).then(function(){return self.clients.claim();}));
 });
+function isMyPage(path){
+  return path==='/'||path==='/index.html'||path==='/styles.css'||path==='/app.js'||path==='/manifest.webmanifest'||path.indexOf('/icons/')===0;
+}
 self.addEventListener('fetch',function(e){
   var req=e.request;
   if(req.method!=='GET')return;
-  if(new URL(req.url).pathname.indexOf('/photoshop-shortcuts/')===0)return;
+  var path=new URL(req.url).pathname;
+  if(!isMyPage(path))return;
   if(req.mode==='navigate'){
     e.respondWith(caches.match('./index.html').then(function(r){return r||fetch(req).catch(function(){return caches.match('./index.html');});}));
     return;
@@ -23,6 +27,6 @@ self.addEventListener('fetch',function(e){
       var copy=res.clone();
       caches.open(CACHE).then(function(c){c.put(req,copy);});
       return res;
-    }).catch(function(){return r;});
+    });
   }));
 });
