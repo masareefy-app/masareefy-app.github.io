@@ -213,9 +213,9 @@ let S = loadState();
 function loadState(){
   try {
     const r = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (r && typeof r === 'object') return { perDay: r.perDay === 1 ? 1 : 2, learned: r.learned || {}, days: r.days || {} };
+    if (r && typeof r === 'object') return { perDay: r.perDay === 1 ? 1 : 2, learned: r.learned || {}, days: r.days || {}, micReady: !!r.micReady };
   } catch (e) {}
-  return { perDay: 2, learned: {}, days: {} };
+  return { perDay: 2, learned: {}, days: {}, micReady: false };
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -304,6 +304,7 @@ let session = { ids: [], i: 0 };
 let attempt = { state: 'idle', score: null, heard: '', heardAlt: '', result: null, err: null };
 let rec = null, listening = false;
 let mediaRecorder = null, recChunks = [], recStream = null, recUrl = null, recStart = 0, recTicker = null;
+let micBusy = false;
 /* ---------- واجهات ---------- */
 function headHTML(){
   return `<div class="top">
@@ -339,7 +340,11 @@ function micBoxHTML(it){
   if (attempt.state === 'idle' || attempt.state === 'error') {
     inner = `<button class="mic" data-act="mic">${IC.mic}</button>
       <p class="mic-label">دوس وكرر الجملة</p>
-      <p class="ghost-note">${fallback ? 'المتصفح ده مش بيدعم التقييم التلقائي، هنسجل صوتك وتقارن بنفسك.' : 'دوس، اتكلم بالإنجليزي، والتطبيق يقولك صح ولا لأ.'}</p>`;
+      <p class="ghost-note">${S.micReady ? 'دوس مرة واحدة، اتكلم، وبعدين دوس تاني عشان توقف.' : 'أول مرة بس: الآيفون هيسألك تأذن للميكروفون — اضغط Allow، والتسجيل بيبدأ لوحده.'}</p>`;
+  } else if (attempt.state === 'starting') {
+    inner = `<button class="mic rec" data-act="none">${IC.mic}</button>
+      <p class="mic-label">بنجهز المايك…</p>
+      <p class="ghost-note">لو ظهرلك طلب إذن الميكروفون، اضغط Allow. مفيش داعي تدوس تاني.</p>`;
   } else if (attempt.state === 'listening') {
     inner = `<button class="mic rec" data-act="stop">${IC.stop}</button>
       <p class="mic-label">بسمعك… اتكلم دلوقتي</p>
@@ -544,11 +549,16 @@ function startListen(it){
 }
 
 async function startRec(){
+  if (micBusy || (mediaRecorder && mediaRecorder.state === 'recording')) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
     attempt.state = 'idle'; attempt.err = 'no-rec'; render(); return;
   }
+  micBusy = true;
+  attempt.state = 'starting'; attempt.err = null; render();
   try {
-    recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (!recStream || !recStream.active) {
+      recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    }
     recChunks = [];
     mediaRecorder = new MediaRecorder(recStream);
     mediaRecorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
@@ -559,16 +569,20 @@ async function startRec(){
         recUrl = URL.createObjectURL(blob);
       } catch (e) {}
       stopStream();
+      S.micReady = true; save();
       attempt.state = 'recorded'; attempt.err = null; render();
     };
     mediaRecorder.start();
     recStart = Date.now();
-    attempt.state = 'recording'; attempt.err = null; render();
+    micBusy = false;
+    attempt.state = 'recording'; render();
     recTicker = setInterval(() => {
       const el = document.getElementById('rectime');
       if (el) el.textContent = Math.floor((Date.now() - recStart) / 1000) + ' ث';
     }, 300);
   } catch (err) {
+    micBusy = false;
+    stopStream();
     attempt.state = 'idle';
     attempt.err = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) ? 'perm' : 'no-rec';
     render();
@@ -627,6 +641,7 @@ document.addEventListener('click', e => {
       break;
 
     case 'mic':
+      if (micBusy || attempt.state === 'starting' || attempt.state === 'recording') break;
       if (it) { attempt = resetAttempt(); startListen(it); }
       break;
 
