@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="إنجليزي الشغل">
+<meta name="theme-color" content="#F4F6F3">
+<title>إنجليزي الشغل</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"إنجليزي الشغل","short_name":"إنجليزي الشغل","start_url":"./","display":"standalone","background_color":"%23F4F6F3","theme_color":"%230F6B58"}'>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#F3F5F2; --card:#FFFFFF; --ink:#11201C; --muted:#697974; --line:#E3E9E4;
+  --brand:#0F6B58; --brand2:#0B5443; --soft:#EAF1EC; --gold:#C98A16; --goldsoft:#FBF1DC;
+  --red:#C0392B; --redsoft:#FBEAE8; --green:#1E8E63; --greensoft:#E7F4EC;
+  --r:22px; --shadow:0 10px 28px rgba(17,32,28,.07);
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.latin{direction:ltr;unicode-bidi:isolate;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+.top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 10px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 6px 16px rgba(15,107,88,.28);flex:0 0 auto}
+.brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.2px}
+.brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.streak{margin-inline-start:auto;background:var(--goldsoft);color:#8A5E05;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
+
+.wrap{padding:6px 16px 0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:14px;border:1px solid rgba(17,32,28,.03)}
+.card h2{margin:0 0 4px;font-size:16.5px;font-weight:800}
+.card .hint{margin:0;font-size:13.5px;color:var(--muted)}
+
+.hero{background:linear-gradient(150deg,#12735E,#0B5443 70%);color:#fff;border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:0 14px 34px rgba(11,84,67,.24);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06);top:-110px;left:-70px}
+.hero .kicker{font-size:12.5px;opacity:.82;font-weight:600;letter-spacing:.2px}
+.hero h2{margin:4px 0 10px;font-size:21px;font-weight:800;line-height:1.35}
+.hero .peek{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.hero .peek div{background:rgba(255,255,255,.12);border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.35}
+.hero .peek .num{opacity:.6;font-size:12px;margin-inline-end:6px}
+.hero .done-note{font-size:14.5px;opacity:.92;margin:0 0 14px;line-height:1.55}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:16px;border:0;background:var(--brand);color:#fff;font-size:16.5px;font-weight:800;font-family:inherit;cursor:pointer;padding:12px 16px;transition:transform .12s ease,opacity .2s}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--line)}
+.btn.light{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn.sm{min-height:44px;font-size:14.5px;border-radius:13px;width:auto;padding:10px 16px}
+.btn.soft{background:var(--soft);color:var(--brand2);border:1px solid rgba(15,107,88,.14)}
+
+.progress{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin:12px 0 8px}
+.progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),#2AA183);transition:width .5s ease}
+.stats{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.stats b{color:var(--ink)}
+
+.scene{background:linear-gradient(160deg,#EDF3EF,#E4EDE7);border-radius:18px;margin-bottom:14px;overflow:hidden;line-height:0}
+.scene svg{display:block;width:100%;height:auto}
+
+.sen-card{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:18px;border:1px solid rgba(17,32,28,.03)}
+.sen-card .en{font-size:23px;font-weight:800;line-height:1.35;letter-spacing:-.2px;margin:2px 0 10px}
+.say{background:var(--soft);color:#31544A;border-radius:12px;padding:9px 12px;font-size:14.5px;font-weight:600;margin-bottom:10px;line-height:1.45}
+.say span{color:var(--muted);font-weight:600;font-size:12px;display:block;margin-bottom:2px}
+.ar{font-size:16.5px;line-height:1.6;margin:0 0 10px}
+.note{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55;border-top:1px dashed var(--line);padding-top:10px}
+
+.play{display:flex;align-items:center;gap:10px;width:100%;background:var(--soft);border:1px solid rgba(15,107,88,.12);border-radius:14px;padding:11px 14px;font-family:inherit;font-size:15px;font-weight:700;color:var(--brand2);cursor:pointer;margin-bottom:14px}
+.play .ic{width:34px;height:34px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.play.playing .ic{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+.micbox{text-align:center;padding:6px 0 2px}
+.mic{width:84px;height:84px;border-radius:50%;border:0;background:linear-gradient(150deg,var(--brand),var(--brand2));display:grid;place-items:center;margin:0 auto 10px;cursor:pointer;box-shadow:0 10px 24px rgba(15,107,88,.3);position:relative}
+.mic:active{transform:scale(.96)}
+.mic.rec{background:linear-gradient(150deg,#D2453A,#A82F26);box-shadow:0 10px 24px rgba(192,57,43,.3);animation:ring 1.6s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(192,57,43,.35)}70%{box-shadow:0 0 0 18px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+.mic-label{font-size:14px;font-weight:700;color:var(--muted);margin:0}
+.ghost-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+
+.feedback{margin-top:14px;border-radius:16px;padding:14px;font-size:15px;line-height:1.6}
+.feedback.good{background:var(--greensoft);color:#14603F}
+.feedback.mid{background:var(--goldsoft);color:#7A5204}
+.feedback.bad{background:var(--redsoft);color:#8C2B20}
+.feedback h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;direction:ltr;justify-content:flex-start}
+.chip{font-size:13.5px;font-weight:700;padding:4px 9px;border-radius:9px;background:#fff;color:#14603F;border:1px solid rgba(20,96,63,.18)}
+.chip.miss{background:#fff;color:#B03A2E;border-color:rgba(176,58,46,.28);text-decoration:line-through}
+.heard{font-size:13px;opacity:.8;margin:8px 0 0;direction:ltr;text-align:right}
+
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:0 6px 16px rgba(17,32,28,.05);border:1px solid rgba(17,32,28,.03);cursor:pointer}
+.row .txt{flex:1;min-width:0}
+.row .en2{font-size:15.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ar2{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pill{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--brand2);flex:0 0 auto}
+.mini-play{width:38px;height:38px;border-radius:50%;background:var(--soft);border:0;display:grid;place-items:center;flex:0 0 auto;cursor:pointer}
+
+.empty{text-align:center;color:var(--muted);font-size:14.5px;padding:26px 10px;line-height:1.6}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.tabs button{flex:1;background:0;border:0;font-family:inherit;font-size:11.5px;font-weight:700;color:#93A09B;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;cursor:pointer;border-radius:12px}
+.tabs button.on{color:var(--brand)}
+.tabs svg{width:23px;height:23px}
+.topbar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 8px}
+.topbar h2{margin:0;font-size:17px;font-weight:800}
+.back{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.counter{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.seg{display:flex;background:var(--soft);border-radius:13px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:0;font-family:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:10px;border-radius:10px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--brand2);box-shadow:0 2px 8px rgba(17,32,28,.08)}
+.foot{text-align:center;font-size:12px;color:#9AA7A2;padding:4px 24px 10px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="head"></div>
+  <div id="view"></div>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+<script>
+/* ================= إنجليزي الشغل — app.js ================= */
+'use strict';
+
+/* ---------- الرسومات ---------- */
+const SCENES = {
+  meeting: `<svg viewBox="0 0 320 170" role="img"><rect x="88" y="98" width="144" height="14" rx="7" fill="#0F6B58"/><rect x="100" y="112" width="10" height="32" rx="5" fill="#B9CDC4"/><rect x="210" y="112" width="10" height="32" rx="5" fill="#B9CDC4"/><circle cx="160" cy="58" r="19" fill="#F2C79B"/><path d="M130 98c0-16 13-28 30-28s30 12 30 28z" fill="#2AA183"/><circle cx="92" cy="66" r="14" fill="#F2C79B"/><path d="M70 98c0-12 10-22 22-22s22 10 22 22z" fill="#7FB8A6"/><circle cx="228" cy="66" r="14" fill="#F2C79B"/><path d="M206 98c0-12 10-22 22-22s22 10 22 22z" fill="#7FB8A6"/></svg>`,
+  email: `<svg viewBox="0 0 320 170" role="img"><rect x="88" y="50" width="144" height="94" rx="14" fill="#fff" stroke="#CFDDD6" stroke-width="3"/><path d="M96 62l64 44 64-44" fill="none" stroke="#0F6B58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="126" y="114" width="68" height="7" rx="3.5" fill="#CFDDD6"/></svg>`,
+  question: `<svg viewBox="0 0 320 170" role="img"><path d="M96 38h128a16 16 0 0 1 16 16v58a16 16 0 0 1-16 16h-66l-30 24v-24h-32a16 16 0 0 1-16-16V54a16 16 0 0 1 16-16z" fill="#fff" stroke="#CFDDD6" stroke-width="3"/><text x="160" y="100" font-size="54" font-weight="800" text-anchor="middle" fill="#0F6B58" font-family="system-ui,sans-serif">?</text></svg>`,
+  desk: `<svg viewBox="0 0 320 170" role="img"><rect x="100" y="40" width="120" height="78" rx="10" fill="#fff" stroke="#CFDDD6" stroke-width="3"/><rect x="112" y="52" width="96" height="9" rx="4.5" fill="#2AA183"/><rect x="112" y="70" width="70" height="7" rx="3.5" fill="#CFDDD6"/><rect x="112" y="85" width="84" height="7" rx="3.5" fill="#CFDDD6"/><rect x="82" y="118" width="156" height="14" rx="7" fill="#0F6B58"/></svg>`,
+  calendar: `<svg viewBox="0 0 320 170" role="img"><rect x="98" y="42" width="124" height="98" rx="14" fill="#fff" stroke="#CFDDD6" stroke-width="3"/><rect x="98" y="42" width="124" height="28" rx="13" fill="#0F6B58"/><g fill="#CFDDD6"><rect x="114" y="82" width="20" height="16" rx="4"/><rect x="142" y="82" width="20" height="16" rx="4"/><rect x="170" y="82" width="20" height="16" rx="4"/><rect x="114" y="106" width="20" height="16" rx="4"/></g><rect x="142" y="106" width="20" height="16" rx="4" fill="#2AA183"/><rect x="170" y="106" width="20" height="16" rx="4" fill="#F0B429"/></svg>`,
+  clock: `<svg viewBox="0 0 320 170" role="img"><circle cx="160" cy="88" r="46" fill="#fff" stroke="#0F6B58" stroke-width="4"/><path d="M160 62v28l18 12" stroke="#0F6B58" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="160" cy="88" r="4" fill="#0F6B58"/><rect x="150" y="28" width="20" height="10" rx="5" fill="#0F6B58"/></svg>`,
+  screen: `<svg viewBox="0 0 320 170" role="img"><rect x="92" y="36" width="136" height="86" rx="10" fill="#fff" stroke="#CFDDD6" stroke-width="3"/><rect x="150" y="122" width="20" height="12" fill="#CFDDD6"/><rect x="126" y="134" width="68" height="9" rx="4.5" fill="#0F6B58"/><path d="M160 58v38M146 74l14-14 14 14" stroke="#2AA183" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  team: `<svg viewBox="0 0 320 170" role="img"><circle cx="160" cy="62" r="20" fill="#F2C79B"/><path d="M128 108c0-17 14-30 32-30s32 13 32 30z" fill="#0F6B58"/><circle cx="98" cy="74" r="15" fill="#F2C79B"/><path d="M74 110c0-13 11-23 24-23s24 10 24 23z" fill="#7FB8A6"/><circle cx="222" cy="74" r="15" fill="#F2C79B"/><path d="M198 110c0-13 11-23 24-23s24 10 24 23z" fill="#7FB8A6"/></svg>`,
+  worker: `<svg viewBox="0 0 320 170" role="img"><circle cx="160" cy="76" r="22" fill="#F2C79B"/><path d="M124 60a36 36 0 0 1 72 0z" fill="#F0B429"/><rect x="116" y="58" width="88" height="8" rx="4" fill="#D99B12"/><path d="M114 140c0-25 21-44 46-44s46 19 46 44z" fill="#0F6B58"/></svg>`,
+  warning: `<svg viewBox="0 0 320 170" role="img"><path d="M160 32l58 102H102z" fill="#FBEAE8" stroke="#C0392B" stroke-width="5" stroke-linejoin="round"/><rect x="155" y="66" width="10" height="34" rx="5" fill="#C0392B"/><circle cx="160" cy="114" r="6" fill="#C0392B"/></svg>`,
+  truck: `<svg viewBox="0 0 320 170" role="img"><rect x="62" y="68" width="118" height="52" rx="8" fill="#0F6B58"/><path d="M180 84h34l24 26v10h-58z" fill="#2AA183"/><circle cx="104" cy="128" r="14" fill="#3A4A45"/><circle cx="212" cy="128" r="14" fill="#3A4A45"/><circle cx="104" cy="128" r="5" fill="#E3E9E4"/><circle cx="212" cy="128" r="5" fill="#E3E9E4"/></svg>`,
+  phone: `<svg viewBox="0 0 320 170" role="img"><rect x="130" y="32" width="58" height="106" rx="14" fill="#fff" stroke="#0F6B58" stroke-width="4"/><rect x="144" y="48" width="30" height="62" rx="6" fill="#EAF1EC"/><path d="M198 64c8 10 8 36 0 46" stroke="#2AA183" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M212 52c14 16 14 54 0 68" stroke="#7FB8A6" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+  clipboard: `<svg viewBox="0 0 320 170" role="img"><rect x="110" y="42" width="100" height="112" rx="12" fill="#fff" stroke="#CFDDD6" stroke-width="3"/><rect x="140" y="34" width="40" height="16" rx="8" fill="#0F6B58"/><g stroke="#2AA183" stroke-width="4" stroke-linecap="round"><path d="M126 76h30"/><path d="M126 96h48"/><path d="M126 116h40"/></g></svg>`,
+  camera: `<svg viewBox="0 0 320 170" role="img"><rect x="86" y="60" width="148" height="82" rx="16" fill="#0F6B58"/><rect x="132" y="44" width="48" height="18" rx="8" fill="#0B5443"/><circle cx="160" cy="101" r="26" fill="#EAF1EC"/><circle cx="160" cy="101" r="14" fill="#2AA183"/><circle cx="208" cy="78" r="5" fill="#F0B429"/></svg>`,
+  ok: `<svg viewBox="0 0 320 170" role="img"><circle cx="160" cy="86" r="46" fill="#E7F4EC"/><path d="M136 88l18 18 32-36" stroke="#1E8E63" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  road: `<svg viewBox="0 0 320 170" role="img"><path d="M124 142L150 38h20l26 104z" fill="#DDE5DF"/><g fill="#fff"><rect x="157" y="118" width="6" height="14" rx="3"/><rect x="157" y="94" width="6" height="14" rx="3"/><rect x="157" y="70" width="6" height="14" rx="3"/></g><rect x="84" y="96" width="46" height="26" rx="6" fill="#0F6B58"/><circle cx="96" cy="124" r="7" fill="#3A4A45"/><circle cx="120" cy="124" r="7" fill="#3A4A45"/></svg>`,
+  weather: `<svg viewBox="0 0 320 170" role="img"><path d="M118 94a24 24 0 0 1 6-46 32 32 0 0 1 60 7 22 22 0 0 1 2 39z" fill="#DCE7E1"/><g stroke="#2AA183" stroke-width="5" stroke-linecap="round"><path d="M134 106l-8 20"/><path d="M160 106l-8 20"/><path d="M186 106l-8 20"/></g></svg>`,
+  rubbish: `<svg viewBox="0 0 320 170" role="img"><rect x="124" y="62" width="72" height="80" rx="10" fill="#0F6B58"/><rect x="116" y="48" width="88" height="12" rx="6" fill="#0B5443"/><g stroke="#EAF1EC" stroke-width="4" stroke-linecap="round"><path d="M146 80v44"/><path d="M160 80v44"/><path d="M174 80v44"/></g><circle cx="222" cy="128" r="9" fill="#F0B429"/></svg>`
+};
+
+/* ---------- الجمل ---------- */
+/* [الرسمة، الجملة، النطق بالعربي، المعنى بالمصري، ملاحظة] */
+const TRACKS = ['الاجتماعات والإيميلات', 'الشغل الميداني'];
+const RAW = [
+  /* ===== المجموعة الأولى ===== */
+  ['meeting','Good morning, everyone.','جود مورنِنغ، إيفري وَن','صباح الخير يا جماعة.','أول ما تدخل ميتينج الصبح، دي أول جملة تقولها.'],
+  ['meeting','Can we start the meeting?','كان وي ستارت ذا ميتينج','نبدأ الاجتماع؟','بتقولها لو الوقت عدّى والناس لسه بتتكلم.'],
+  ['question','Sorry, can you repeat that, please?','سوري، كان يو ريبيت ذات بليز','معلش، ممكن تقولها تاني؟','أهم جملة لو مفهمتش حد. قولها من غير كسوف.'],
+  ['question','I have a question.','آي هاف أ كويسشِن','عندي سؤال.','قبل ما تسأل، قولها الأول عشان الكل يسمعك.'],
+  ['email','I will send you the file today.','آيل سِند يو ذا فايل توداي','هبعتلك الملف النهاردة.','في الإيميل بنكتب I will مش هبعت.'],
+  ['email','Please find the design attached.','بليز فايند ذا ديزاين أتاتشت','التصميم في المرفقات.','الجملة الرسمية اللي بتستخدمها مع أي تصميم بتبعته.'],
+  ['email','Thanks for your feedback.','ثانكس فور يور فيدباك','شكرًا على رأيك.','feedback = الملاحظات أو الرأي في الشغل.'],
+  ['email','Could you send me the details?','كود يو سِند مي ذا ديتيلز','ممكن تبعتلي التفاصيل؟','could أذوق من can، وبتستخدمها في الطلبات.'],
+  ['desk','Let me check and get back to you.','لِت مي تشيك آند جِت باك تو يو','هشوف وأرد عليك.','بتقولها لما مش عارف الإجابة على طول.'],
+  ['desk','I am working on it now.','آيم ويركينغ أون إت ناو','بشتغل عليه دلوقتي.','أسهل رد لما المدير يسألك خلصت ولا لأ.'],
+  ['calendar','Can we move the meeting to tomorrow?','كان وي موف ذا ميتينج تو تومورو','نأجل الاجتماع لبكرة؟','move هنا معناها تأجيل أو نقل الموعد.'],
+  ['calendar','What time works for you?','وات تايم ويركس فور يو','إمتى يناسبك؟','أدب في الكلام وبيسأل عن الوقت الصح.'],
+  ['clock','I will be there in five minutes.','آيل بي ذير إن فايف مينتس','هكون هناك في خمس دقايق.','في = إن، ومش in في النطق السريع.'],
+  ['clock','Sorry I am late.','سوري آيم ليت','معلش اتأخرت.','أول ما تدخل متأخر، قولها وانت داخل.'],
+  ['meeting','That is a good idea.','ذاتس أ جود آيديا','دي فكرة حلوة.','أبسط طريقة تشارك في الاجتماع.'],
+  ['meeting','I agree with you.','آي أجري ويث يو','أنا متفق معاك.','agree with = متفق مع.'],
+  ['meeting','Let us do it this way.','لِتس دو إت ذيس واي','نعملها كده.','لما تقترح طريقة شغل.'],
+  ['question','Could you explain that again?','كود يو إكسبلين ذات أجين','توضحها تاني؟','explain = يوضح أو يشرح.'],
+  ['screen','I will share my screen.','آيل شير ماي سكرين','هشيرك الشاشة.','الجملة اللي بتقولها قبل ما تعرض تصميم في ميتينج أونلاين.'],
+  ['desk','Thanks, I will take a look.','ثانكس، آيل تيك أ لوك','شكرًا، هبص عليها.','take a look = يبص أو يراجع.'],
+  ['email','Kindly find the report attached.','كايندلي فايند ذا ريبورت أتاتشت','أرفقت التقرير.','kindly رسمية جدًا، بتستخدمها مع المدير أو العميل.'],
+  ['email','Please let me know if you need anything else.','بليز لِت مي نو إف يو نيد إنيثينغ إلس','لو محتاج أي حاجة تانية قولي.','بنقفل بيها الإيميل.'],
+  /* ===== المجموعة التانية ===== */
+  ['team','Good morning, team.','جود مورنِنغ، تيم','صباح الخير يا شباب.','وانت داخل الموقع الصبح للعمال.'],
+  ['clock','We start at eight.','وي ستارت أت إيت','بنبدأ الساعة ٨.','at + الساعة، دايمًا.'],
+  ['worker','Please wear your gloves.','بليز وير يور جلافز','البس الجوانتي.','wear = يلبس. gloves = جوانتي.'],
+  ['warning','Be careful, the street is busy.','بي كيرفُل، ذا ستريت إز بيزي','خد بالك، الشارع زحمة.','busy هنا معناها زحمة مش مشغول.'],
+  ['truck','The truck is late today.','ذا تراك إز ليت توداي','العربية متأخرة النهاردة.','late = متأخر.'],
+  ['warning','We have a problem here.','وي هاف أ بروبلِم هير','فيه مشكلة هنا.','أول جملة في أي تقرير مشكلة.'],
+  ['phone','I will call the supervisor.','آيل كول ذا سوبيرفايزَر','هكلم المشرف.','supervisor = المشرف على الموقع.'],
+  ['worker','Clean this area first.','كلين ذيس إيريا فيرست','نضف المنطقة دي الأول.','first في الآخر = الأول.'],
+  ['clock','How long will it take?','هاو لونغ ويل إت تيك','هياخد وقت قد إيه؟','سؤال أساسي في أي شغل.'],
+  ['team','We need two more workers.','وي نيد تو مور ويركَرز','محتاجين عاملين كمان.','more بعد الرقم = كمان أو زيادة.'],
+  ['clipboard','The work is finished.','ذا ويرك إز فينيشت','الشغل خلص.','finished = خلص أو اتقفل.'],
+  ['clipboard','Please sign here.','بليز ساين هير','امضي هنا.','sign = يمضي، مش يوقع.'],
+  ['camera','Send me photos of the site.','سِند مي فوتوز أوف ذا سايت','ابعتلي صور للموقع.','site = الموقع اللي بنشتغل فيه.'],
+  ['warning','The machine is not working.','ذا ماشين إز نوت ويركينغ','المعدة مش شغالة.','not working = مش شغالة، أنسب من broken.'],
+  ['worker','Wait for my instructions.','ويت فور ماي إنستراكشِنز','استنى تعليماتي.','instructions = التعليمات أو الأوامر.'],
+  ['ok','Everything is okay now.','إيفري ثينغ إز أوكيه ناو','كله تمام دلوقتي.','رد مطمن بعد ما تحل المشكلة.'],
+  ['road','I am on my way.','آيم أون ماي واي','أنا في السكة.','بتقولها في التليفون لما حد يسألك انت فين.'],
+  ['truck','Where is the water truck?','وير إز ذا ووتر تراك','فين عربية المياه؟','where = فين.'],
+  ['weather','It will rain this afternoon.','إت ويل راين ذيس آفتَرنون','هتمطر بعد الضهر.','afternoon = بعد الضهر.'],
+  ['rubbish','Do not throw rubbish in the street.','دو نوت ثرو رابِش إن ذا ستريت','ما ترميش زبالة في الشارع.','rubbish = زبالة (بريطاني).'],
+  ['camera','Take a picture before you start.','تيك أ بيكتشَر بيفور يو ستارت','صوّر قبل ما تبدأ.','قبل وبعد، عشان توثّق الشغل.'],
+  ['ok','Good job, thank you.','جود جوب، ثانك يو','شغل حلو، شكرًا.','كلمة تشجيع بتفرق مع العمال.']
+];
+/* ---------- البيانات والحالة ---------- */
+const DATA = RAW.map((r, i) => ({ id: i, scene: r[0], en: r[1], say: r[2], ar: r[3], note: r[4] || '', track: i < 22 ? 0 : 1 }));
+const TOTAL = DATA.length;
+const KEY = 'workEnglish.v1';
+
+function pad(n){ return String(n).padStart(2, '0'); }
+function todayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+let S = loadState();
+function loadState(){
+  try {
+    const r = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (r && typeof r === 'object') return { perDay: r.perDay === 1 ? 1 : 2, learned: r.learned || {}, days: r.days || {} };
+  } catch (e) {}
+  return { perDay: 2, learned: {}, days: {} };
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const learnedIds = () => Object.keys(S.learned).map(Number).filter(n => DATA[n]).sort((a, b) => a - b);
+const learnedCount = () => learnedIds().length;
+
+function batchFor(n){
+  const L = new Set(learnedIds()); const out = [];
+  for (let i = 0; i < TOTAL && out.length < n; i++) if (!L.has(i)) out.push(i);
+  return out;
+}
+function ensureToday(){
+  const t = todayKey();
+  if (!S.days[t]) { S.days[t] = { batch: batchFor(S.perDay), done: false }; save(); }
+  return S.days[t];
+}
+function dayDone(k){ const d = S.days[k]; return !!(d && d.batch && d.batch.length && d.batch.every(id => S.learned[id])); }
+function streak(){
+  let n = 0; const d = new Date();
+  if (!dayDone(todayKey(d))) d.setDate(d.getDate() - 1);
+  while (dayDone(todayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+/* ---------- أيقونات ---------- */
+const IC = {
+  play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>',
+  mic: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
+  stop: '<svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2h-3v-6H9v6H6a2 2 0 0 1-2-2z"/></svg>',
+  review: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11201C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  smallPlay: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#0F6B58"><path d="M8 5v14l11-7z"/></svg>'
+};
+
+/* ---------- الصوت ---------- */
+const canSpeak = ('speechSynthesis' in window);
+let currentUtter = null;
+function pickVoice(){
+  try {
+    const vs = window.speechSynthesis.getVoices() || [];
+    const en = vs.filter(v => /^en[-_]/i.test(v.lang || ''));
+    return en.find(v => /samantha|google us english|karen|daniel|aria|jenny|zira/i.test(v.name)) || en[0] || null;
+  } catch (e) { return null; }
+}
+function speak(text, btn){
+  if (!canSpeak) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.82; u.pitch = 1;
+    const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang || 'en-US'; }
+    u.onstart = () => { if (btn) btn.classList.add('playing'); };
+    u.onend = () => { if (btn) btn.classList.remove('playing'); };
+    currentUtter = u;
+    window.speechSynthesis.speak(u);
+    if (btn) { btn.classList.add('playing'); setTimeout(() => btn.classList.remove('playing'), 6000); }
+  } catch (e) {}
+}
+if (canSpeak && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+/* ---------- التقييم ---------- */
+function normWords(s){ return (s || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean); }
+function diff(target, heard){
+  const a = normWords(target), b = normWords(heard);
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  const matched = new Set(); let i = a.length, j = b.length;
+  while (i > 0 && j > 0) {
+    if (a[i - 1] === b[j - 1]) { matched.add(i - 1); i--; j--; }
+    else if (dp[i - 1][j] >= dp[i][j - 1]) i--; else j--;
+  }
+  return { words: a, matched, score: a.length ? matched.size / a.length : 0 };
+}
+
+/* ---------- الحالة العامة ---------- */
+const $ = s => document.querySelector(s);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let view = 'home';
+let session = { ids: [], i: 0 };
+let attempt = { state: 'idle', score: null, heard: '', heardAlt: '', result: null, err: null };
+let rec = null, listening = false;
+let mediaRecorder = null, recChunks = [], recStream = null, recUrl = null, recStart = 0, recTicker = null;
+/* ---------- واجهات ---------- */
+function headHTML(){
+  return `<div class="top">
+    <div class="logo latin">EN</div>
+    <div class="brand"><h1>إنجليزي الشغل</h1><p>جمل الشركات، واحدة واحدة</p></div>
+    <div class="streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C98A16"><path d="M12 2s5 4.2 5 9a5 5 0 0 1-10 0c0-2 1-3.4 2-4.5.3 1.2 1 2 2 2.3C11.6 6.6 12 4 12 2z"/></svg>${streak()}</div>
+  </div>`;
+}
+function tabsHTML(){
+  const t = (k, label, icon) => `<button data-act="tab-${k}" class="${view === k ? 'on' : ''}">${icon}<span>${label}</span></button>`;
+  return t('home', 'النهاردة', IC.home) + t('review', 'المراجعة', IC.review) + t('settings', 'إعدادات', IC.gear);
+}
+function topbarHTML(title, counter, backAct){
+  return `<div class="topbar">
+    <button class="back" data-act="${backAct}">${IC.back}</button>
+    <h2>${title}</h2>
+    ${counter ? `<div class="counter">${counter}</div>` : ''}
+  </div>`;
+}
+function cardHTML(it){
+  return `<div class="sen-card">
+    <div class="scene">${SCENES[it.scene] || ''}</div>
+    <div class="en latin">${esc(it.en)}</div>
+    <div class="say"><span>اتقال إزاي</span>${esc(it.say)}</div>
+    <p class="ar">${esc(it.ar)}</p>
+    <button class="play" data-act="play"><span class="ic">${IC.play}</span> اسمع الجملة</button>
+    ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
+  </div>`;
+}
+function micBoxHTML(it){
+  const fallback = !SR;
+  let inner = '';
+  if (attempt.state === 'idle' || attempt.state === 'error') {
+    inner = `<button class="mic" data-act="mic">${IC.mic}</button>
+      <p class="mic-label">دوس وكرر الجملة</p>
+      <p class="ghost-note">${fallback ? 'المتصفح ده مش بيدعم التقييم التلقائي، هنسجل صوتك وتقارن بنفسك.' : 'دوس، اتكلم بالإنجليزي، والتطبيق يقولك صح ولا لأ.'}</p>`;
+  } else if (attempt.state === 'listening') {
+    inner = `<button class="mic rec" data-act="stop">${IC.stop}</button>
+      <p class="mic-label">بسمعك… اتكلم دلوقتي</p>
+      <p class="ghost-note">قول الجملة كاملة وبصوت واضح.</p>`;
+  } else if (attempt.state === 'recording') {
+    inner = `<button class="mic rec" data-act="stoprec">${IC.stop}</button>
+      <p class="mic-label">بسجل… <span id="rectime">0 ث</span></p>
+      <p class="ghost-note">قول الجملة، وبعدين دوس تاني عشان توقف.</p>`;
+  } else if (attempt.state === 'recorded') {
+    inner = `<p class="mic-label" style="margin-bottom:10px">سجلت صوتك، قارن:</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn sm soft" data-act="playmine">${IC.smallPlay} صوتي</button>
+        <button class="btn sm soft" data-act="playorig">الأصل</button>
+      </div>
+      <p class="ghost-note">لو قربت من الأصل، اعتبرها خلصت. لو لأ، سجل تاني.</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+        <button class="btn sm" data-act="selfok">قلتها صح</button>
+        <button class="btn sm ghost" data-act="selfagain">سجل تاني</button>
+      </div>`;
+  } else if (attempt.state === 'done') {
+    inner = feedbackHTML();
+  }
+  if (attempt.err === 'perm') inner += `<p class="ghost-note" style="color:#B03A2E">الميكروفون مقفول للتطبيق. افتحه من إعدادات الآيفون ← سفاري ← الميكروفون.</p>`;
+  if (attempt.err === 'nospeech') inner += `<p class="ghost-note">مسِعتش حاجة. قرّب الموبايل وجرب تاني.</p>`;
+  if (attempt.err === 'no-rec') inner += `<p class="ghost-note">التسجيل مش متاح هنا. اسمع الجملة وكررها بصوتك وانت باصص على النص.</p>`;
+  return `<div class="card"><div class="micbox">${inner}</div></div>`;
+}
+function feedbackHTML(){
+  const r = attempt.result;
+  if (!r) return '';
+  const pct = Math.round(r.score * 100);
+  const cls = r.score >= 0.85 ? 'good' : r.score >= 0.55 ? 'mid' : 'bad';
+  const title = r.score >= 0.85 ? 'تمام جدًا 👏' : r.score >= 0.55 ? 'قريبة… كمّل' : 'جرّب تاني';
+  const words = r.words.map((w, i) => `<span class="chip ${r.matched.has(i) ? '' : 'miss'}">${esc(w)}</span>`).join('');
+  const missed = r.words.filter((w, i) => !r.matched.has(i));
+  return `<div class="feedback ${cls}">
+    <h3>${title} · ${pct}%</h3>
+    <div>${missed.length ? 'الكلمات اللي ناقصة:' : 'قلت كل الكلمات صح.'}</div>
+    <div class="chips">${words}</div>
+    ${attempt.heard ? `<p class="heard">سمعت: ${esc(attempt.heard)}</p>` : ''}
+  </div>`;
+}
+
+function homeHTML(){
+  const day = ensureToday();
+  const done = dayDone(todayKey());
+  const learned = learnedCount(), pct = Math.round(learned / TOTAL * 100), st = streak();
+  let hero;
+  if (done) {
+    hero = `<div class="hero"><div class="kicker">درس النهاردة</div>
+      <h2>خلصت درس النهاردة</h2>
+      <p class="done-note">${S.perDay === 1 ? 'جملة واحدة' : 'جملتين'} في اليوم، وانت خلصتهم. الجمل الجديدة بتفتح بكرة.</p>
+      <button class="btn light" data-act="tab-review">راجع اللي اتعلمته</button></div>`;
+  } else if (!day.batch.length) {
+    hero = `<div class="hero"><div class="kicker">خلصت المنهج</div><h2>خلصت كل الجمل</h2>
+      <p class="done-note">راجعهم براحتك، والجديد هييجي قريب.</p>
+      <button class="btn light" data-act="tab-review">المراجعة</button></div>`;
+  } else {
+    const items = day.batch.map(id => DATA[id]);
+    const started = items.some(it => S.learned[it.id]);
+    hero = `<div class="hero"><div class="kicker">درس النهاردة · ${items.length === 1 ? 'جملة واحدة' : 'جملتين'}</div>
+      <h2>${started ? 'كمّل درس النهاردة' : 'درسك جاهز'}</h2>
+      <div class="peek">${items.map((it, k) => `<div><span class="num">${k + 1}</span><span class="latin">${esc(it.en)}</span></div>`).join('')}</div>
+      <button class="btn light" data-act="start">${started ? 'كمّل الدرس' : 'ابدأ الدرس'}</button></div>`;
+  }
+  return `<div class="wrap">${hero}
+    <div class="card"><h2>تقدمك</h2>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <div class="stats"><span><b>${learned}</b> من ${TOTAL} جملة</span><span>${st ? st + ' يوم ورا بعض 🔥' : 'لسه في الأول'}</span></div>
+    </div>
+    <div class="card"><h2>بتشتغل إزاي</h2>
+      <p class="hint">١. اسمع الجملة · ٢. كررها في الميكروفون · ٣. التطبيق يقولك الكلمات اللي ناقصة.<br>جملتين بس كل يوم، مفيش استعجال.</p>
+    </div>
+  </div>`;
+}
+
+function lessonHTML(){
+  const ids = session.ids;
+  if (!ids.length) return `<div class="wrap"><div class="card"><p class="hint">مفيش جمل مفتوحة النهاردة.</p></div></div>`;
+  const it = DATA[ids[session.i]];
+  return topbarHTML('درس النهاردة', `جملة ${session.i + 1} من ${ids.length}`, 'tab-home') +
+    `<div class="wrap">${cardHTML(it)}${micBoxHTML(it)}
+    ${attempt.state === 'done' ? `<button class="btn" data-act="next" style="margin-top:14px">${session.i + 1 < ids.length ? 'الجملة اللي بعدها' : 'خلصت الدرس'}</button>` : ''}
+    <p class="foot">${TRACKS[it.track]}</p></div>`;
+}
+
+function reviewHTML(){
+  const ids = learnedIds().reverse();
+  if (!ids.length) return `<div class="wrap"><div class="card"><div class="empty">لسه مفيش جمل اتعلمتها.<br>ابدأ درس النهاردة وهتلاقي كل جملة هنا تراجعها في أي وقت.</div></div></div>`;
+  const rows = ids.map(id => {
+    const it = DATA[id];
+    return `<div class="row" data-act="practice" data-id="${id}">
+      <div class="txt"><div class="en2 latin">${esc(it.en)}</div><div class="ar2">${esc(it.ar)}</div></div>
+      <button class="mini-play" data-act="playone" data-id="${id}">${IC.smallPlay}</button>
+    </div>`;
+  }).join('');
+  return `<div class="wrap"><div class="card"><h2>${ids.length} جملة اتعلمتها</h2><p class="hint">دوس على أي جملة تسمعها وتكررها تاني.</p></div>${rows}</div>`;
+}
+
+function practiceHTML(){
+  const it = DATA[session.ids[0]];
+  return topbarHTML('مراجعة', '', 'tab-review') +
+    `<div class="wrap">${cardHTML(it)}${micBoxHTML(it)}</div>`;
+}
+
+function settingsHTML(){
+  return `<div class="wrap">
+    <div class="card"><h2>عدد الجمل في اليوم</h2>
+      <p class="hint">الأساس جملتين. لو حاسس إنها كتير، خليها واحدة.</p>
+      <div class="seg" style="margin-top:12px">
+        <button data-act="perday-1" class="${S.perDay === 1 ? 'on' : ''}">جملة</button>
+        <button data-act="perday-2" class="${S.perDay === 2 ? 'on' : ''}">جملتين</button>
+      </div>
+    </div>
+    <div class="card"><h2>الصوت</h2>
+      <p class="hint">الجمل بتتقرأ بصوت إنجليزي من الآيفون. التقييم التلقائي بيشتغل لو المتصفح بيدعمه؛ لو مش مدعوم، التطبيق بيسجل صوتك وتقارنه بالأصل بنفسك.</p>
+    </div>
+    <div class="card"><h2>البيانات</h2>
+      <p class="hint">تقدمك محفوظ على تليفونك بس، ومش بيطلع على أي سيرفر.</p>
+      <button class="btn ghost" data-act="reset" style="margin-top:12px">مسح التقدم والبدء من الأول</button>
+    </div>
+    <p class="foot">إنجليزي الشغل · ${TOTAL} جملة · ${Math.ceil(TOTAL / 2)} يوم</p>
+  </div>`;
+}
+
+function doneHTML(){
+  const learned = learnedCount(), st = streak();
+  return topbarHTML('خلصت', '', 'tab-home') +
+    `<div class="wrap"><div class="hero"><div class="kicker">درس النهاردة</div>
+      <h2>شغل حلو النهاردة</h2>
+      <p class="done-note">بقيت عارف ${learned} جملة. الجمل الجديدة بتفتح بكرة، ودي حاجة كويسة: الراحة جزء من التعلم.</p>
+      <button class="btn light" data-act="tab-review">راجع اللي اتعلمته</button></div>
+      <div class="card"><div class="stats"><span>${st} يوم ورا بعض</span><span>${learned} / ${TOTAL}</span></div></div>
+    </div>`;
+}
+
+/* ---------- الرسم ---------- */
+function render(){
+  $('#head').innerHTML = (view === 'home' || view === 'review' || view === 'settings') ? headHTML() : '';
+  let html = '';
+  if (view === 'home') html = homeHTML();
+  else if (view === 'lesson') html = lessonHTML();
+  else if (view === 'review') html = reviewHTML();
+  else if (view === 'practice') html = practiceHTML();
+  else if (view === 'settings') html = settingsHTML();
+  else if (view === 'done') html = doneHTML();
+  $('#view').innerHTML = html;
+  $('#tabs').innerHTML = tabsHTML();
+  window.scrollTo(0, 0);
+}
+/* ---------- السلوك ---------- */
+function resetAttempt(){ return { state: 'idle', score: null, heard: '', result: null, err: null }; }
+
+function stopStream(){
+  try { if (recStream) recStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  recStream = null;
+  if (recTicker) { clearInterval(recTicker); recTicker = null; }
+}
+function stopAll(){
+  try { if (rec) { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.abort(); } } catch (e) {}
+  rec = null; listening = false;
+  try { if (mediaRecorder && mediaRecorder.state !== 'inactive') { mediaRecorder.onstop = null; mediaRecorder.stop(); } } catch (e) {}
+  mediaRecorder = null; stopStream();
+  try { if (canSpeak) window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+function markLearned(it){
+  const score = attempt.result ? attempt.result.score : 0;
+  const prev = S.learned[it.id];
+  S.learned[it.id] = { score: Math.max(prev ? prev.score : 0, score), day: todayKey(), at: Date.now() };
+  const d = ensureToday();
+  if (d.batch.length && d.batch.every(x => S.learned[x])) d.done = true;
+  save();
+}
+
+function finishSR(it, alts){
+  let best = null;
+  alts.forEach(t => {
+    const d = diff(it.en, t);
+    if (!best || d.score > best.score) { best = d; best.heard = t; }
+  });
+  attempt.result = best; attempt.heard = best.heard || ''; attempt.state = 'done'; attempt.err = null;
+  render();
+}
+
+function startListen(it){
+  if (!SR) { startRec(); return; }
+  try {
+    rec = new SR();
+    rec.lang = 'en-US'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 3;
+    rec.onresult = e => { const alts = Array.from(e.results[0]).map(a => a.transcript); listening = false; finishSR(it, alts); };
+    rec.onerror = e => {
+      listening = false;
+      if (e.error === 'no-speech') { attempt.state = 'idle'; attempt.err = 'nospeech'; render(); return; }
+      attempt.state = 'idle'; attempt.err = 'sr'; render();
+      setTimeout(() => { if (attempt.state === 'idle' && attempt.err === 'sr') { attempt.err = null; startRec(); } }, 500);
+    };
+    rec.onend = () => { listening = false; };
+    attempt.state = 'listening'; attempt.err = null; render();
+    rec.start(); listening = true;
+  } catch (err) { startRec(); }
+}
+
+async function startRec(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+    attempt.state = 'idle'; attempt.err = 'no-rec'; render(); return;
+  }
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    mediaRecorder = new MediaRecorder(recStream);
+    mediaRecorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      try {
+        const blob = new Blob(recChunks, { type: (mediaRecorder && mediaRecorder.mimeType) || 'audio/mp4' });
+        if (recUrl) URL.revokeObjectURL(recUrl);
+        recUrl = URL.createObjectURL(blob);
+      } catch (e) {}
+      stopStream();
+      attempt.state = 'recorded'; attempt.err = null; render();
+    };
+    mediaRecorder.start();
+    recStart = Date.now();
+    attempt.state = 'recording'; attempt.err = null; render();
+    recTicker = setInterval(() => {
+      const el = document.getElementById('rectime');
+      if (el) el.textContent = Math.floor((Date.now() - recStart) / 1000) + ' ث';
+    }, 300);
+  } catch (err) {
+    attempt.state = 'idle';
+    attempt.err = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) ? 'perm' : 'no-rec';
+    render();
+  }
+}
+
+function currentItem(){
+  if (!session.ids.length) return null;
+  return DATA[session.ids[view === 'practice' ? 0 : session.i]] || null;
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  const id = el.dataset.id !== undefined ? Number(el.dataset.id) : null;
+  const it = currentItem();
+
+  switch (act) {
+    case 'tab-home': stopAll(); view = 'home'; attempt = resetAttempt(); render(); break;
+    case 'tab-review': stopAll(); view = 'review'; attempt = resetAttempt(); render(); break;
+    case 'tab-settings': stopAll(); view = 'settings'; attempt = resetAttempt(); render(); break;
+
+    case 'start': {
+      stopAll();
+      const d = ensureToday();
+      const ids = d.batch.filter(x => !S.learned[x]);
+      session = { ids: ids.length ? ids : d.batch, i: 0 };
+      attempt = resetAttempt();
+      view = 'lesson';
+      render();
+      if (session.ids.length) speak(DATA[session.ids[0]].en);
+      break;
+    }
+
+    case 'next': {
+      if (!it) break;
+      stopAll();
+      markLearned(it);
+      if (session.i + 1 < session.ids.length) {
+        session.i++; attempt = resetAttempt(); render();
+        speak(DATA[session.ids[session.i]].en);
+      } else {
+        view = 'done'; attempt = resetAttempt(); render();
+      }
+      break;
+    }
+
+    case 'play':
+    case 'playorig':
+      if (it) speak(it.en, el);
+      break;
+
+    case 'playone':
+      if (id !== null && DATA[id]) speak(DATA[id].en, el);
+      break;
+
+    case 'mic':
+      if (it) { attempt = resetAttempt(); startListen(it); }
+      break;
+
+    case 'stop':
+      try { if (rec) rec.stop(); } catch (err) {}
+      break;
+
+    case 'stoprec':
+      try { if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); } catch (err) {}
+      break;
+
+    case 'playmine':
+      try { if (recUrl) { const a = new Audio(recUrl); a.play(); } } catch (err) {}
+      break;
+
+    case 'selfok':
+      if (it) {
+        attempt.result = { words: normWords(it.en), matched: new Set(normWords(it.en).map((w, i) => i)), score: 1 };
+        attempt.heard = '';
+        attempt.state = 'done';
+        render();
+      }
+      break;
+
+    case 'selfagain':
+      attempt = resetAttempt();
+      startRec();
+      break;
+
+    case 'practice':
+      if (id !== null) {
+        stopAll();
+        session = { ids: [id], i: 0 };
+        attempt = resetAttempt();
+        view = 'practice';
+        render();
+        speak(DATA[id].en);
+      }
+      break;
+
+    case 'perday-1':
+    case 'perday-2': {
+      const n = act === 'perday-1' ? 1 : 2;
+      S.perDay = n;
+      const t = todayKey();
+      const d = S.days[t];
+      if (!d || !d.batch.some(x => S.learned[x])) S.days[t] = { batch: batchFor(n), done: false };
+      save(); render();
+      break;
+    }
+
+    case 'reset':
+      if (window.confirm('هتمسح كل التقدم وتبدأ من الأول. متأكد؟')) {
+        S = { perDay: S.perDay, learned: {}, days: {} };
+        save(); view = 'home'; attempt = resetAttempt(); render();
+      }
+      break;
+  }
+});
+
+/* ---------- تشغيل ---------- */
+ensureToday();
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+</script>
+</body>
+</html>
